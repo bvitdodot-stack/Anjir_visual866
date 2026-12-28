@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find project
+        id: project
+        run: |
+          for i in 1 2 3; do
+            find . -name build.gradle -not -path './.git/*' | grep -q . && break
+            find . -name '*.zip' -not -path './.git/*' | sort -V | while read -r z; do
+              unzip -oq "$z" -d "${z%.zip}_ochilgan"
+            done
+          done
+          file=$
